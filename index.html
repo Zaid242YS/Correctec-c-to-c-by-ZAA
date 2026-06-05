@@ -1,0 +1,2365 @@
+<!--
+  Creed-to-Commerce™ Market Intelligence Hub
+  The Balanced Middle Path Academy, LLC (BMPA)
+  Author: Prof. Zaid Ansari, ABD
+  Framework: Creed-to-Commerce™
+
+  DEPLOYMENT (GitHub Pages):
+  1. Place this file as /index.html in your repo root
+  2. Go to Settings > Pages > Deploy from branch: main / (root)
+  3. Your app will be live at https://<username>.github.io/<repo>
+
+  Or use with Vercel — see Vercel Deploy tab.
+
+  © 2026 BMPA · All rights reserved.
+-->
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creed-to-Commerce™ Market Intelligence Hub | BMPA</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #1A3557;
+    --navy-light: #254775;
+    --gold: #C9943A;
+    --gold-light: #E8B55A;
+    --gold-pale: #F5DFA8;
+    --gold-faint: #FBF3E0;
+    --ivory: #FAF7F0;
+    --cream: #F2EBD8;
+    --text-dark: #1C1C1C;
+    --text-mid: #4A4A4A;
+    --text-muted: #7A7A7A;
+    --border: rgba(201,148,58,0.25);
+    --border-strong: rgba(201,148,58,0.5);
+    --white: #FFFFFF;
+    --success: #1A6B3A;
+    --success-bg: #EAF5EF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--ivory);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── GEOMETRIC BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(201,148,58,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(37,71,117,0.4) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── GEOMETRIC PATTERN ── */
+  .geo-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9943A' stroke-width='0.5'%3E%3Cpolygon points='40,4 76,22 76,58 40,76 4,58 4,22'/%3E%3Cpolygon points='40,16 66,29 66,51 40,64 14,51 14,29'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+
+  /* ── LAYOUT ── */
+  .page-wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── HEADER ── */
+  .site-header {
+    padding: 32px 0 24px;
+    border-bottom: 0.5px solid var(--border-strong);
+    margin-bottom: 36px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--gold-pale);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--ivory);
+    line-height: 1.2;
+  }
+  .page-title span { color: var(--gold-light); }
+  .header-badge {
+    background: rgba(201,148,58,0.15);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 10px 16px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .header-badge .label { font-size: 10px; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 3px; }
+  .header-badge .val { font-size: 22px; font-weight: 600; color: var(--gold-light); }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-card .s-val { font-size: 26px; font-weight: 600; color: var(--gold-light); margin-bottom: 4px; }
+  .stat-card .s-label { font-size: 11px; color: rgba(245,223,168,0.6); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    align-items: center;
+  }
+  .filter-label { font-size: 12px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-right: 4px; }
+  .filter-btn {
+    background: transparent;
+    border: 0.5px solid var(--border-strong);
+    color: rgba(245,223,168,0.7);
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { background: rgba(201,148,58,0.12); color: var(--gold-pale); }
+  .filter-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); font-weight: 500; }
+
+  /* ── TOPIC CARDS ── */
+  .topics-grid {
+    display: grid;
+    gap: 20px;
+  }
+  .topic-card {
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .topic-card:hover { border-color: var(--gold-light); background: rgba(255,255,255,0.05); }
+  .topic-card.hidden { display: none; }
+
+  .card-header {
+    padding: 22px 24px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(201,148,58,0.15);
+    border: 0.5px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .card-title-block { flex: 1; }
+  .card-category {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ivory);
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .card-subtitle {
+    font-size: 13px;
+    color: rgba(250,247,240,0.55);
+    line-height: 1.5;
+  }
+  .card-meta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .badge-format { background: rgba(201,148,58,0.18); color: var(--gold-light); border: 0.5px solid rgba(201,148,58,0.35); }
+  .badge-demand { background: rgba(26,107,58,0.2); color: #6DD89A; border: 0.5px solid rgba(26,107,58,0.4); }
+  .badge-scarcity { background: rgba(180,60,40,0.15); color: #F7956A; border: 0.5px solid rgba(180,60,40,0.3); }
+  .price-tag {
+    margin-left: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .price-sub { font-size: 10px; font-family: 'DM Sans', sans-serif; color: rgba(201,148,58,0.6); display: block; text-align: right; margin-top: 2px; }
+
+  .expand-icon {
+    font-size: 18px;
+    color: var(--gold);
+    transition: transform 0.3s;
+    align-self: center;
+    flex-shrink: 0;
+  }
+  .topic-card.open .expand-icon { transform: rotate(180deg); }
+
+  /* ── CARD BODY ── */
+  .card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .topic-card.open .card-body { max-height: 900px; }
+  .card-body-inner {
+    padding: 0 24px 24px;
+    border-top: 0.5px solid var(--border);
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .detail-block {
+    background: rgba(11,31,58,0.5);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .detail-block.full { grid-column: 1 / -1; }
+  .detail-label {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+  .detail-text {
+    font-size: 13.5px;
+    color: rgba(250,247,240,0.8);
+    line-height: 1.65;
+  }
+  .detail-text strong { color: var(--gold-pale); font-weight: 500; }
+
+  /* ── HADITH BLOCK ── */
+  .hadith-block {
+    margin-top: 16px;
+    background: rgba(201,148,58,0.07);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .hadith-icon {
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    color: var(--gold);
+    flex-shrink: 0;
+    line-height: 1.6;
+  }
+  .hadith-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--gold-pale);
+    line-height: 1.7;
+  }
+  .hadith-source { font-style: normal; font-size: 11px; color: var(--gold); margin-top: 4px; display: block; }
+
+  /* ── CTA ROW ── */
+  .cta-row { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .cta-btn {
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s;
+  }
+  .cta-primary { background: var(--gold); color: var(--navy); }
+  .cta-primary:hover { opacity: 0.88; }
+  .cta-outline { background: transparent; border: 0.5px solid var(--border-strong); color: var(--gold-pale); }
+  .cta-outline:hover { background: rgba(201,148,58,0.1); }
+
+  /* ── AI PANEL ── */
+  .ai-panel {
+    margin-top: 40px;
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .ai-panel-header {
+    padding: 18px 24px;
+    background: rgba(201,148,58,0.08);
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ai-logo {
+    width: 32px; height: 32px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--navy);
+  }
+  .ai-title { font-weight: 500; font-size: 15px; color: var(--ivory); }
+  .ai-sub { font-size: 12px; color: rgba(250,247,240,0.5); margin-top: 1px; }
+
+  .ai-body { padding: 20px 24px; }
+  .prompt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .prompt-chip {
+    background: rgba(201,148,58,0.08);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: rgba(250,247,240,0.75);
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.4;
+  }
+  .prompt-chip:hover { background: rgba(201,148,58,0.18); color: var(--gold-pale); border-color: var(--border-strong); }
+
+  .ai-input-row { display: flex; gap: 10px; }
+  .ai-input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ivory);
+    outline: none;
+  }
+  .ai-input::placeholder { color: rgba(250,247,240,0.35); }
+  .ai-input:focus { border-color: var(--gold); }
+  .ai-submit {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 8px;
+    padding: 0 20px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .ai-submit:hover { opacity: 0.88; }
+  .ai-submit:disabled { opacity: 0.5; cursor: default; }
+
+  .ai-response {
+    margin-top: 16px;
+    background: rgba(11,31,58,0.6);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-size: 13.5px;
+    color: rgba(250,247,240,0.85);
+    line-height: 1.75;
+    min-height: 60px;
+    display: none;
+  }
+  .ai-response.visible { display: block; }
+  .ai-response.loading { color: var(--gold); font-style: italic; }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 12px;
+  }
+  .footer-left { font-family: 'Amiri', serif; font-size: 16px; color: var(--gold); }
+  .footer-right { font-size: 11px; color: rgba(250,247,240,0.35); letter-spacing: 0.06em; }
+
+  /* ── CARD CONTROLS ── */
+  .card-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-left: 8px;
+    flex-shrink: 0;
+  }
+  .ctrl-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 0.5px solid var(--border-strong);
+    background: transparent;
+    color: rgba(245,223,168,0.5);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.18s;
+    flex-shrink: 0;
+  }
+  .ctrl-btn:hover.refresh { background: rgba(201,148,58,0.18); color: var(--gold); border-color: var(--gold); }
+  .ctrl-btn:hover.remove  { background: rgba(180,50,40,0.18);  color: #F7956A; border-color: rgba(180,50,40,0.5); }
+  .ctrl-btn.spinning { animation: spin 0.7s linear infinite; pointer-events: none; color: var(--gold); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── TOAST / UNDO ── */
+  .toast-bar {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--navy-mid);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--ivory);
+    z-index: 999;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+  .toast-bar.show { transform: translateX(-50%) translateY(0); }
+  .toast-undo {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+  .toast-undo:hover { opacity: 0.88; }
+
+  /* ── RESTORE BAR ── */
+  .restore-bar {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 10px 16px;
+    background: rgba(201,148,58,0.07);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: rgba(250,247,240,0.7);
+  }
+  .restore-bar.visible { display: flex; }
+  .restore-btn {
+    background: transparent;
+    border: 0.5px solid var(--border-strong);
+    color: var(--gold);
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    margin-left: auto;
+    transition: background 0.2s;
+  }
+  .restore-btn:hover { background: rgba(201,148,58,0.15); }
+
+  /* ── AI CLEAR ── */
+  .ai-response-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .ai-response-label { font-size: 10px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+  .clear-btn {
+    background: transparent;
+    border: 0.5px solid var(--border);
+    color: rgba(245,223,168,0.5);
+    border-radius: 5px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .clear-btn:hover { border-color: var(--border-strong); color: var(--gold); background: rgba(201,148,58,0.1); }
+
+  .topic-card.removing {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+  }
+  .topic-card { transition: border-color 0.2s, opacity 0.3s, transform 0.3s; }
+
+  /* inline refresh overlay on card body */
+  .refresh-overlay {
+    display: none;
+    padding: 20px 24px;
+    font-size: 13px;
+    color: var(--gold);
+    font-style: italic;
+    border-top: 0.5px solid var(--border);
+  }
+  .topic-card.refreshing .refresh-overlay { display: block; }
+  .topic-card.refreshing .card-body-inner { display: none; }
+
+  /* ── HELP BUTTON ── */
+  .help-fab {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: 'Cormorant Garamond', serif;
+    cursor: pointer;
+    z-index: 7000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(201,148,58,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .help-fab:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(201,148,58,0.55); }
+  .help-fab.open  { background: rgba(201,148,58,0.15); color: var(--gold); border: 0.5px solid var(--border-strong); }
+
+  /* ── MANUAL PANEL ── */
+  .manual-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,12,24,0.6);
+    z-index: 6500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .manual-overlay.open { opacity: 1; pointer-events: all; }
+
+  .manual-panel {
+    position: fixed;
+    top: 0;
+    right: -480px;
+    width: 460px;
+    max-width: 96vw;
+    height: 100vh;
+    background: #0A1B30;
+    border-left: 0.5px solid var(--border-strong);
+    z-index: 6600;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.35s cubic-bezier(0.22,1,0.36,1);
+    overflow: hidden;
+  }
+  .manual-panel.open { right: 0; }
+
+  .manual-header {
+    padding: 24px 24px 20px;
+    background: rgba(201,148,58,0.07);
+    border-bottom: 0.5px solid var(--border);
+    flex-shrink: 0;
+  }
+  .manual-header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .manual-bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 16px;
+    color: var(--gold);
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+  .manual-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ivory);
+    line-height: 1.2;
+  }
+  .manual-subtitle {
+    font-size: 11px;
+    color: rgba(250,247,240,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .manual-close {
+    background: transparent;
+    border: 0.5px solid var(--border);
+    color: rgba(250,247,240,0.5);
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .manual-close:hover { background: rgba(255,255,255,0.05); color: var(--ivory); }
+
+  /* nav tabs */
+  .manual-tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .manual-tabs::-webkit-scrollbar { display: none; }
+  .manual-tab {
+    padding: 8px 14px;
+    font-size: 11.5px;
+    font-family: 'DM Sans', sans-serif;
+    color: rgba(250,247,240,0.45);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.18s;
+    flex-shrink: 0;
+  }
+  .manual-tab:hover { color: var(--gold-pale); }
+  .manual-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* body scroll */
+  .manual-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(201,148,58,0.3) transparent;
+  }
+  .manual-body::-webkit-scrollbar { width: 4px; }
+  .manual-body::-webkit-scrollbar-thumb { background: rgba(201,148,58,0.3); border-radius: 2px; }
+
+  .manual-section { display: none; padding: 20px 24px 32px; }
+  .manual-section.active { display: block; }
+
+  /* section heading */
+  .ms-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ivory);
+    margin-bottom: 4px;
+  }
+  .ms-intro {
+    font-size: 13px;
+    color: rgba(250,247,240,0.55);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  /* feature cards in manual */
+  .mf-card {
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .mf-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .mf-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .mf-icon.gold   { background: rgba(201,148,58,0.18); color: var(--gold); }
+  .mf-icon.blue   { background: rgba(37,71,117,0.5);   color: #7EB3E8; }
+  .mf-icon.green  { background: rgba(26,107,58,0.2);   color: #6DD89A; }
+  .mf-icon.red    { background: rgba(180,50,40,0.18);  color: #F7956A; }
+  .mf-icon.white  { background: rgba(255,255,255,0.08); color: #D0D0D0; }
+
+  .mf-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ivory);
+  }
+  .mf-badge {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(201,148,58,0.15);
+    color: var(--gold);
+    border: 0.5px solid rgba(201,148,58,0.3);
+    white-space: nowrap;
+  }
+  .mf-body {
+    font-size: 13px;
+    color: rgba(250,247,240,0.7);
+    line-height: 1.65;
+  }
+  .mf-body strong { color: var(--gold-pale); font-weight: 500; }
+  .mf-body code {
+    background: rgba(201,148,58,0.12);
+    color: var(--gold-light);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+  }
+
+  /* steps list */
+  .ms-steps { list-style: none; padding: 0; margin: 0; }
+  .ms-step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .ms-step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(201,148,58,0.18);
+    border: 0.5px solid rgba(201,148,58,0.4);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .ms-step-text {
+    font-size: 13px;
+    color: rgba(250,247,240,0.75);
+    line-height: 1.65;
+  }
+  .ms-step-text strong { color: var(--gold-pale); font-weight: 500; }
+
+  /* shortcut table */
+  .shortcut-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 0.5px solid var(--border);
+    gap: 12px;
+  }
+  .shortcut-row:last-child { border-bottom: none; }
+  .shortcut-desc { font-size: 13px; color: rgba(250,247,240,0.7); }
+  .shortcut-key {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .kbd {
+    background: rgba(255,255,255,0.07);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ivory);
+    white-space: nowrap;
+  }
+
+  /* callout box */
+  .ms-callout {
+    background: rgba(201,148,58,0.07);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: var(--gold-pale);
+    line-height: 1.65;
+  }
+  .ms-callout-label {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  /* manual footer */
+  .manual-footer {
+    padding: 14px 24px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    background: rgba(0,0,0,0.15);
+  }
+  .manual-footer-brand {
+    font-family: 'Amiri', serif;
+    font-size: 13px;
+    color: rgba(201,148,58,0.6);
+  }
+  .manual-version {
+    font-size: 10px;
+    color: rgba(250,247,240,0.25);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 500px) {
+    .manual-panel { width: 100vw; }
+    .help-fab { bottom: 20px; right: 20px; }
+  }
+  .ctx-menu {
+    position: fixed;
+    z-index: 9000;
+    background: var(--navy-mid);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 6px;
+    min-width: 230px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.7);
+    animation: ctxFadeIn 0.12s ease;
+    display: none;
+  }
+  .ctx-menu.visible { display: block; }
+  @keyframes ctxFadeIn { from { opacity:0; transform:scale(0.95) translateY(-4px); } to { opacity:1; transform:scale(1) translateY(0); } }
+
+  .ctx-header {
+    padding: 8px 12px 6px;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 4px;
+  }
+  .ctx-header-label {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .ctx-header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--ivory);
+    margin-top: 2px;
+  }
+
+  .ctx-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    color: rgba(250,247,240,0.85);
+    transition: background 0.15s;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .ctx-item:hover { background: rgba(201,148,58,0.14); color: var(--ivory); }
+  .ctx-item:active { background: rgba(201,148,58,0.22); }
+  .ctx-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .ctx-icon.view   { background: rgba(201,148,58,0.18); color: var(--gold); }
+  .ctx-icon.copy   { background: rgba(37,71,117,0.5);   color: #7EB3E8; }
+  .ctx-icon.github { background: rgba(255,255,255,0.08); color: #D0D0D0; }
+  .ctx-icon.vercel { background: rgba(255,255,255,0.08); color: #FFFFFF; }
+  .ctx-icon.dl     { background: rgba(26,107,58,0.25);   color: #6DD89A; }
+
+  .ctx-item .ctx-desc { font-size: 10px; color: rgba(250,247,240,0.4); margin-top: 1px; }
+  .ctx-item-inner { display: flex; flex-direction: column; }
+
+  .ctx-divider { height: 0.5px; background: var(--border); margin: 4px 0; }
+
+  .ctx-item.copied .ctx-icon { background: rgba(26,107,58,0.3); color: #6DD89A; }
+
+  /* ── CODE VIEWER MODAL ── */
+  .code-modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,12,24,0.92);
+    z-index: 8000;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+  }
+  .code-modal-bg.open { display: flex; }
+
+  .code-modal {
+    background: #0D1F35;
+    border: 0.5px solid var(--border-strong);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 900px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .code-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: rgba(201,148,58,0.07);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .code-modal-dots { display: flex; gap: 6px; }
+  .code-modal-dots span {
+    width: 12px; height: 12px; border-radius: 50%;
+  }
+  .dot-red   { background: #FF5F57; }
+  .dot-amber { background: #FFBD2E; }
+  .dot-green { background: #28CA41; }
+
+  .code-modal-filename {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: rgba(250,247,240,0.6);
+    flex: 1;
+    text-align: center;
+  }
+  .code-modal-filename span { color: var(--gold-pale); }
+
+  .code-modal-actions { display: flex; gap: 8px; }
+  .cm-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    border: 0.5px solid var(--border-strong);
+    transition: all 0.18s;
+  }
+  .cm-btn-copy   { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .cm-btn-copy:hover { opacity: 0.88; }
+  .cm-btn-dl     { background: transparent; color: var(--gold-pale); }
+  .cm-btn-dl:hover { background: rgba(201,148,58,0.12); }
+  .cm-btn-close  { background: transparent; color: rgba(250,247,240,0.4); }
+  .cm-btn-close:hover { color: var(--ivory); background: rgba(255,255,255,0.05); }
+
+  .code-modal-tabs {
+    display: flex;
+    border-bottom: 0.5px solid var(--border);
+    background: rgba(0,0,0,0.2);
+  }
+  .code-tab {
+    padding: 10px 18px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    color: rgba(250,247,240,0.45);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .code-tab:hover { color: var(--gold-pale); }
+  .code-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .code-modal-body {
+    position: relative;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .code-modal-body::-webkit-scrollbar { width: 6px; }
+  .code-modal-body::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+  .code-modal-body::-webkit-scrollbar-thumb { background: rgba(201,148,58,0.3); border-radius: 3px; }
+
+  pre.code-display {
+    margin: 0;
+    padding: 20px 24px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #C9D1E0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    tab-size: 2;
+  }
+  .code-display .tok-tag     { color: #79B8FF; }
+  .code-display .tok-attr    { color: #FFAB70; }
+  .code-display .tok-str     { color: #9ECE6A; }
+  .code-display .tok-comment { color: #5A6A80; font-style: italic; }
+  .code-display .tok-arabic  { color: var(--gold-light); font-family: 'Amiri', serif; font-size: 14px; }
+
+  .code-modal-footer {
+    padding: 12px 20px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cm-stats { font-size: 11px; color: rgba(250,247,240,0.35); }
+  .cm-deploy-note {
+    font-size: 11px;
+    color: rgba(250,247,240,0.5);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cm-deploy-note strong { color: var(--gold); }
+
+  .copy-flash {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    background: rgba(26,107,58,0.95);
+    color: #6DD89A;
+    border: 0.5px solid rgba(26,107,58,0.6);
+    border-radius: 10px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 500;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .copy-flash.show { opacity: 1; }
+
+  @media (max-width: 700px) {
+    .stats-row { grid-template-columns: repeat(2,1fr); }
+    .detail-grid { grid-template-columns: 1fr; }
+    .prompt-grid { grid-template-columns: 1fr; }
+    .page-title { font-size: 24px; }
+    .price-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="geo-bg"></div>
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div>
+      <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <div class="brand-name">The Balanced Middle Path Academy™ · BMPA</div>
+      <h1 class="page-title">Creed-to-Commerce™ <span>Market Intelligence</span></h1>
+    </div>
+    <div class="header-badge">
+      <div class="label">Content Gaps Identified</div>
+      <div class="val">5 Topics</div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="s-val">$890M+</div>
+      <div class="s-label">Islamic Fintech Market</div>
+    </div>
+    <div class="stat-card">
+      <div class="s-val">1.8B</div>
+      <div class="s-label">Muslim Consumers Globally</div>
+    </div>
+    <div class="stat-card">
+      <div class="s-val">8.3%</div>
+      <div class="s-label">CAGR — Halal Economy</div>
+    </div>
+    <div class="stat-card">
+      <div class="s-val">$9.7T</div>
+      <div class="s-label">Projected Halal GDP by 2030</div>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" data-filter="all">All Topics</button>
+    <button class="filter-btn" data-filter="Islamic Finance">Islamic Finance</button>
+    <button class="filter-btn" data-filter="Digital Business">Digital Business</button>
+    <button class="filter-btn" data-filter="Coaching">Coaching</button>
+    <button class="filter-btn" data-filter="E-Commerce">E-Commerce</button>
+    <button class="filter-btn" data-filter="Halal Investing">Halal Investing</button>
+  </div>
+
+  <!-- TOPIC CARDS -->
+  <div class="restore-bar" id="restoreBar">
+    <span id="restoreMsg">Some topics have been removed.</span>
+    <button class="restore-btn" onclick="restoreAll()">Restore All Topics</button>
+  </div>
+
+  <div class="topics-grid" id="topicsGrid">
+
+    <!-- TOPIC 1 -->
+    <div class="topic-card" data-category="Islamic Finance">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="topic-num">١</div>
+        <div class="card-title-block">
+          <div class="card-category">Islamic Finance</div>
+          <div class="card-title">Halal Cash Flow — Shariah-Compliant Business Finance for the Self-Employed</div>
+          <div class="card-subtitle">Murabahah, Musharakah, and halal debt instruments — applied to everyday solopreneur finances</div>
+          <div class="card-meta">
+            <span class="badge badge-format">eBook + App</span>
+            <span class="badge badge-demand">High Demand</span>
+            <span class="badge badge-scarcity">Content Scarce</span>
+          </div>
+        </div>
+        <div class="price-tag">$47<span class="price-sub">suggested price</span></div>
+        <div class="card-controls" onclick="event.stopPropagation()">
+          <button class="ctrl-btn refresh" title="Refresh AI analysis" onclick="refreshCard(this)">↻</button>
+          <button class="ctrl-btn remove" title="Remove this topic" onclick="removeCard(this)">✕</button>
+        </div>
+        <span class="expand-icon">▾</span>
+      </div>
+      <div class="refresh-overlay">Refreshing AI analysis for this topic...</div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="detail-grid">
+            <div class="detail-block">
+              <div class="detail-label">Pain Point Driving Demand</div>
+              <div class="detail-text">Muslim freelancers and micro-business owners in Malaysia, Nigeria, and the GCC know interest (riba) is haram — but find <strong>zero practical guides</strong> on how to structure invoicing, business credit, supplier financing, and emergency cash flow <em>without</em> conventional loans. They are forced to choose between riba and financial paralysis.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Search Intent</div>
+              <div class="detail-text"><strong>Transactional + Informational:</strong> "halal business loan alternatives," "how to finance my business without interest Islam," "Islamic finance for freelancers," "murabahah for small business." High urgency — these are people actively trying to solve a cash-flow problem right now.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Ideal Content Format</div>
+              <div class="detail-text">A <strong>47-page interactive PDF / eBook</strong> bundled with a <strong>web app calculator</strong> that models murabahah repayment vs. conventional loan comparison. Step-by-step framework with real fatawa citations from Ibn Baz and the OIC Fiqh Academy. Companion workbook for tracking halal cash flow metrics.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Suggested Product Title</div>
+              <div class="detail-text"><strong>"Halal Cash Flow: The Muslim Entrepreneur's Guide to Interest-Free Business Finance"</strong> — Subtitle: <em>How to Fund, Scale, and Protect Your Business Without a Single Drop of Riba</em></div>
+            </div>
+            <div class="detail-block full">
+              <div class="detail-label">Creed-to-Commerce™ Alignment</div>
+              <div class="detail-text">The Prophet ﷺ said: <em>"Allah has permitted trade and forbidden riba"</em> (Al-Baqarah 2:275). This product operationalizes that aqeedah by giving Muslim entrepreneurs a <strong>practical, fiqh-grounded alternative</strong> — not just a fatwa, but a financial playbook. It positions BMPA as the only platform bridging scholarly rulings and real business cash flow systems.</div>
+            </div>
+          </div>
+          <div class="hadith-block">
+            <div class="hadith-icon">❝</div>
+            <div>
+              <div class="hadith-text">"The honest, trustworthy merchant will be with the Prophets, the truthful, and the martyrs."</div>
+              <span class="hadith-source">— Sunan al-Tirmidhī 1209 · al-Albānī: Ḥasan</span>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button class="cta-btn cta-primary" onclick="queryAI('Generate a 5-chapter outline for an eBook titled Halal Cash Flow: The Muslim Entrepreneur Guide to Interest-Free Business Finance targeting Global South markets')">Generate eBook Outline ↗</button>
+            <button class="cta-btn cta-outline" onclick="queryAI('What are the 10 highest-volume SEO keywords for halal business finance and Islamic entrepreneur content?')">Research Keywords ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 2 -->
+    <div class="topic-card" data-category="Digital Business">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="topic-num">٢</div>
+        <div class="card-title-block">
+          <div class="card-category">Digital Business</div>
+          <div class="card-title">Digital Dawah Commerce — Monetizing Islamic Content Without Compromising the Deen</div>
+          <div class="card-subtitle">YouTube, TikTok, Patreon, and digital products — a halal monetization blueprint for content creators</div>
+          <div class="card-meta">
+            <span class="badge badge-format">Video Course</span>
+            <span class="badge badge-demand">High Demand</span>
+            <span class="badge badge-scarcity">Content Scarce</span>
+          </div>
+        </div>
+        <div class="price-tag">$197<span class="price-sub">suggested price</span></div>
+        <div class="card-controls" onclick="event.stopPropagation()">
+          <button class="ctrl-btn refresh" title="Refresh AI analysis" onclick="refreshCard(this)">↻</button>
+          <button class="ctrl-btn remove" title="Remove this topic" onclick="removeCard(this)">✕</button>
+        </div>
+        <span class="expand-icon">▾</span>
+      </div>
+      <div class="refresh-overlay">Refreshing AI analysis for this topic...</div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="detail-grid">
+            <div class="detail-block">
+              <div class="detail-label">Pain Point Driving Demand</div>
+              <div class="detail-text">Thousands of Muslim content creators — scholars, teachers, du'at — <strong>struggle to earn halal income</strong> from their content. They fear: accepting ad revenue from haram advertisers, platform monetization that funds haram content, or being accused of making "commercial" what should be "pure dawah." No credible guide addresses this from a Salafi/Ahlus Sunnah lens.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Search Intent</div>
+              <div class="detail-text"><strong>Mixed: Informational + Commercial:</strong> "can Muslims monetize YouTube," "halal way to make money from Islamic content," "is Patreon halal," "Muslim content creator income." Search volume rising sharply post-2023 as more Muslims enter the creator economy — especially in Indonesia, Nigeria, and UK diaspora.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Ideal Content Format</div>
+              <div class="detail-text">A <strong>10-module video course</strong> with screen-recorded platform tutorials, a fatwa reference module vetted by a named Ahlus Sunnah scholar, a <strong>Halal Monetization Audit Checklist</strong> (printable), and an AI-powered content income calculator. Course hosted on Teachable or Payhip with drip modules. Upsell: 1-on-1 BMPA strategy session.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Suggested Product Title</div>
+              <div class="detail-text"><strong>"Digital Dawah Commerce: The Halal Creator Economy Blueprint"</strong> — Subtitle: <em>How to Build a Profitable Islamic Content Business Without Compromising Your Principles or Your Provision</em></div>
+            </div>
+            <div class="detail-block full">
+              <div class="detail-label">Creed-to-Commerce™ Alignment</div>
+              <div class="detail-text">The Creed-to-Commerce™ methodology is <strong>the only framework</strong> that answers: "Is my business model a form of 'ibadah or a contradiction of it?" This course positions BMPA at the exact intersection of Islamic scholarship and creator monetization — a lane with virtually no credible competition. Target market: 500K+ Muslim YouTubers and TikTokers globally.</div>
+            </div>
+          </div>
+          <div class="hadith-block">
+            <div class="hadith-icon">❝</div>
+            <div>
+              <div class="hadith-text">"Whoever calls to guidance will have a reward equal to the rewards of those who follow him, without that detracting from their reward in the slightest."</div>
+              <span class="hadith-source">— Ṣaḥīḥ Muslim 2674 · Authenticated by al-Albānī</span>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button class="cta-btn cta-primary" onclick="queryAI('Write a compelling sales page introduction for a course called Digital Dawah Commerce: The Halal Creator Economy Blueprint targeting Muslim content creators in Malaysia, Nigeria, UK and USA')">Draft Sales Copy ↗</button>
+            <button class="cta-btn cta-outline" onclick="queryAI('What are the 8 most common objections Muslim content creators have about monetizing Islamic content, and how should I address each?')">Objection Map ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 3 -->
+    <div class="topic-card" data-category="Halal Investing">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="topic-num">٣</div>
+        <div class="card-title-block">
+          <div class="card-category">Halal Investing</div>
+          <div class="card-title">Halal Wealth Architecture — Building a Shariah-Compliant Portfolio from $0 in Global South Markets</div>
+          <div class="card-subtitle">ETFs, REITs, sukuk, and halal crowdfunding — a structured wealth-building roadmap for emerging market Muslims</div>
+          <div class="card-meta">
+            <span class="badge badge-format">eBook + App</span>
+            <span class="badge badge-demand">Explosive Demand</span>
+            <span class="badge badge-scarcity">Highly Scarce</span>
+          </div>
+        </div>
+        <div class="price-tag">$37<span class="price-sub">suggested price</span></div>
+        <div class="card-controls" onclick="event.stopPropagation()">
+          <button class="ctrl-btn refresh" title="Refresh AI analysis" onclick="refreshCard(this)">↻</button>
+          <button class="ctrl-btn remove" title="Remove this topic" onclick="removeCard(this)">✕</button>
+        </div>
+        <span class="expand-icon">▾</span>
+      </div>
+      <div class="refresh-overlay">Refreshing AI analysis for this topic...</div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="detail-grid">
+            <div class="detail-block">
+              <div class="detail-label">Pain Point Driving Demand</div>
+              <div class="detail-text">Muslim investors in Nigeria, Pakistan, Indonesia, and Malaysia — where average investment capital is <strong>$500–$5,000</strong> — find nearly all halal investing content targets wealthy Western investors with $50K+ to deploy. There is no beginner-to-intermediate guide that speaks their language, their currency, their local stock exchanges (PSX, NGX, IDX, KLSE), and their real income levels.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Search Intent</div>
+              <div class="detail-text"><strong>Strong Transactional:</strong> "halal ETF for beginners," "how to invest in stocks Islam," "sukuk for small investors," "halal investing Nigeria 2024," "shariah compliant stocks." Google Trends shows consistent YoY growth. This market is also underserved by Western Islamic finance companies who don't localize for Global South.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Ideal Content Format</div>
+              <div class="detail-text">A <strong>localized interactive PDF guide</strong> (35 pages) + a companion <strong>Halal Portfolio Builder Web App</strong> with local market ETF screener (Malaysia BURSA, Nigerian NGX, Pakistan PSX pre-loaded), purification calculator, and zakat on investments tool. Sold as a bundle. Opportunity: sell a "Global South Edition" vs. a "Diaspora Edition" (UK/US/CA).</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Suggested Product Title</div>
+              <div class="detail-text"><strong>"Halal Wealth Architecture: Build Your Shariah Portfolio from $0"</strong> — Subtitle: <em>A Practical Investing Roadmap for Muslim Entrepreneurs in Nigeria, Malaysia, Pakistan, and Beyond</em></div>
+            </div>
+            <div class="detail-block full">
+              <div class="detail-label">Creed-to-Commerce™ Alignment</div>
+              <div class="detail-text">Wealth accumulation in Islam is an act of worship when done correctly — protecting one's family (ḥifẓ al-māl, one of the five Maqāsid al-Sharī'ah). This product grounds investment strategy in maqāṣid, gives scholarly citations for each permitted instrument, and teaches readers that building halal wealth is not materialism — it is <strong>'ibādah through stewardship</strong>. BMPA's DSCR Analyzer and existing Shariah ETF materials provide a natural cross-sell ecosystem.</div>
+            </div>
+          </div>
+          <div class="hadith-block">
+            <div class="hadith-icon">❝</div>
+            <div>
+              <div class="hadith-text">"Indeed, Allah loves that when one of you does a task, he does it with excellence (itqān)."</div>
+              <span class="hadith-source">— Al-Bayhaqī, Shu'ab al-Īmān · Authenticated by al-Albānī</span>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button class="cta-btn cta-primary" onclick="queryAI('Design a 5-section framework for a halal wealth building guide targeting Muslim investors in Nigeria, Malaysia, Pakistan and Indonesia with $500 to $5000 to invest. Include local stock exchange references.')">Build Framework ↗</button>
+            <button class="cta-btn cta-outline" onclick="queryAI('What Shariah-compliant ETFs and investment instruments are available on the Nigerian NGX, Malaysian BURSA, and Pakistan PSX exchanges?')">Research Markets ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 4 -->
+    <div class="topic-card" data-category="Coaching">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="topic-num">٤</div>
+        <div class="card-title-block">
+          <div class="card-category">Coaching</div>
+          <div class="card-title">The Istiqamah Entrepreneur — Islamic Mindset Coaching for Consistent Business Performance</div>
+          <div class="card-subtitle">Tawakkul, rizq mindset, niyyah clarity, and beating the consistency crisis that kills Muslim businesses</div>
+          <div class="card-meta">
+            <span class="badge badge-format">Coaching Program</span>
+            <span class="badge badge-demand">High Demand</span>
+            <span class="badge badge-scarcity">Very Scarce</span>
+          </div>
+        </div>
+        <div class="price-tag">$297<span class="price-sub">suggested price</span></div>
+        <div class="card-controls" onclick="event.stopPropagation()">
+          <button class="ctrl-btn refresh" title="Refresh AI analysis" onclick="refreshCard(this)">↻</button>
+          <button class="ctrl-btn remove" title="Remove this topic" onclick="removeCard(this)">✕</button>
+        </div>
+        <span class="expand-icon">▾</span>
+      </div>
+      <div class="refresh-overlay">Refreshing AI analysis for this topic...</div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="detail-grid">
+            <div class="detail-block">
+              <div class="detail-label">Pain Point Driving Demand</div>
+              <div class="detail-text">Muslim entrepreneurs start strong with sincere niyyah but <strong>collapse under inconsistency</strong> — ghosting their business, abandoning launches, burning out, and then experiencing spiritual guilt ("maybe this isn't rizq for me"). Generic business coaching ignores the spiritual dimension. Islamic life coaching ignores the business dimension. <strong>No credible product bridges both.</strong></div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Search Intent</div>
+              <div class="detail-text"><strong>Emotional/Transformational:</strong> "Muslim entrepreneur mindset," "Islamic business motivation," "tawakkul in business," "rizq mindset," "how to stay consistent as Muslim entrepreneur." High emotional urgency — these searches come from people in crisis, not casual browsers. Conversion rates for emotional-intent offers run 3–5x higher than informational.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Ideal Content Format</div>
+              <div class="detail-text">A <strong>6-week live + recorded group coaching program</strong> with weekly live Zoom sessions, a private community (Discord or Telegram), daily dhikr + business accountability check-ins, a <strong>"Niyyah Clarity Workbook"</strong> (printable PDF), and a capstone 1-page Business Covenant (barakah contract) ritual. Evergreen version after live cohort.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Suggested Product Title</div>
+              <div class="detail-text"><strong>"The Istiqamah Entrepreneur: A 6-Week Islamic Mindset Program for Consistent, Barakah-Filled Business"</strong> — Subtitle: <em>When Tawakkul Meets Strategy — Align Your Niyyah, Overcome Inconsistency, and Build the Business Allah Blessed You to Build</em></div>
+            </div>
+            <div class="detail-block full">
+              <div class="detail-label">Creed-to-Commerce™ Alignment</div>
+              <div class="detail-text">Istiqāmah (steadfastness on the straight path) is among the most cited virtues in the Quran and Sunnah, yet it is <strong>never operationalized for business contexts</strong>. This program is the flagship expression of the Creed-to-Commerce™ methodology — connecting aqeedah (correct belief) directly to the entrepreneur's daily behavior, systems, and commercial decisions. This product alone can anchor the entire BMPA brand identity and serve as the premium flagship offer.</div>
+            </div>
+          </div>
+          <div class="hadith-block">
+            <div class="hadith-icon">❝</div>
+            <div>
+              <div class="hadith-text">"Be steadfast (istaqim) as you have been commanded, and whoever makes tawbah along with you should not transgress."</div>
+              <span class="hadith-source">— Sūrah Hūd 11:112 · Tafsīr Ibn Kathīr</span>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button class="cta-btn cta-primary" onclick="queryAI('Design a 6-week curriculum for a coaching program called The Istiqamah Entrepreneur targeting Muslim business owners. Each week should integrate one Islamic principle with one practical business skill. Include daily practices.')">Design Curriculum ↗</button>
+            <button class="cta-btn cta-outline" onclick="queryAI('Write 5 powerful email subject lines for a launch sequence promoting The Istiqamah Entrepreneur coaching program to Muslim entrepreneurs on an email list')">Launch Emails ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 5 -->
+    <div class="topic-card" data-category="E-Commerce">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="topic-num">٥</div>
+        <div class="card-title-block">
+          <div class="card-category">E-Commerce</div>
+          <div class="card-title">Halal E-Commerce Launchpad — Build a Shariah-Compliant Online Store in 30 Days</div>
+          <div class="card-subtitle">Product selection, halal supplier vetting, pricing ethics, and payment processing — without compromising on values</div>
+          <div class="card-meta">
+            <span class="badge badge-format">Mini-Course + Toolkit</span>
+            <span class="badge badge-demand">Growing Fast</span>
+            <span class="badge badge-scarcity">Content Scarce</span>
+          </div>
+        </div>
+        <div class="price-tag">$97<span class="price-sub">suggested price</span></div>
+        <div class="card-controls" onclick="event.stopPropagation()">
+          <button class="ctrl-btn refresh" title="Refresh AI analysis" onclick="refreshCard(this)">↻</button>
+          <button class="ctrl-btn remove" title="Remove this topic" onclick="removeCard(this)">✕</button>
+        </div>
+        <span class="expand-icon">▾</span>
+      </div>
+      <div class="refresh-overlay">Refreshing AI analysis for this topic...</div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="detail-grid">
+            <div class="detail-block">
+              <div class="detail-label">Pain Point Driving Demand</div>
+              <div class="detail-text">Muslim entrepreneurs want to sell online — but face <strong>fiqh landmines at every step</strong>: Is my Shopify payment processor charging riba? Is my supplier's product halal? Is my marketing truthful enough? Is my return policy compliant with Islamic consumer rights? No existing e-commerce course addresses these questions. General Shopify/Amazon courses are useless for conscientious Muslim sellers.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Search Intent</div>
+              <div class="detail-text"><strong>Transactional + DIY:</strong> "halal dropshipping," "Muslim e-commerce," "shariah compliant online store," "is Shopify halal," "halal supplier list," "Islamic business ethics marketing." Strong in UK, Canada, Malaysia, UAE. TikTok search increasingly replacing Google for this audience — short-form video discovery is the primary funnel.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Ideal Content Format</div>
+              <div class="detail-text">A <strong>30-day self-paced mini-course</strong> (video + PDF workbook) with a <strong>Halal Supplier Vetting Toolkit</strong> (checklist + database starter), a <strong>Shariah Marketing Principles Guide</strong>, a payment processor comparison chart (halal vs. haram fee structures), and a plug-and-play <strong>Halal Store Policy Template Pack</strong> for Shopify/WooCommerce. Sold as one bundle.</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">Suggested Product Title</div>
+              <div class="detail-text"><strong>"Halal E-Commerce Launchpad: Build Your Shariah-Compliant Store in 30 Days"</strong> — Subtitle: <em>From Product Selection to First Sale — A Step-by-Step Blueprint for Muslim Online Sellers Who Refuse to Compromise Their Deen for Their Dirham</em></div>
+            </div>
+            <div class="detail-block full">
+              <div class="detail-label">Creed-to-Commerce™ Alignment</div>
+              <div class="detail-text">Islam's commercial ethics are the most sophisticated in the world — yet almost zero e-commerce content reflects them. This product makes the Creed-to-Commerce™ framework <strong>tangible and actionable</strong> for the largest and fastest-growing segment of Muslim entrepreneurs: online sellers. The tagline "refuse to compromise your Deen for your Dirham" is emotionally resonant and creates strong brand loyalty. Natural upsell: The Istiqamah Entrepreneur coaching program.</div>
+            </div>
+          </div>
+          <div class="hadith-block">
+            <div class="hadith-icon">❝</div>
+            <div>
+              <div class="hadith-text">"The seller and buyer have the right to keep or return goods as long as they have not parted. If both speak the truth, their transaction will be blessed."</div>
+              <span class="hadith-source">— Ṣaḥīḥ al-Bukhārī 2079, Ṣaḥīḥ Muslim 1532</span>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button class="cta-btn cta-primary" onclick="queryAI('Create a 30-day content calendar and lesson map for a mini-course called Halal E-Commerce Launchpad. Week 1: Foundation. Week 2: Product and Suppliers. Week 3: Store Setup. Week 4: Marketing and Launch. Include Islamic business ethics in each week.')">Build Course Map ↗</button>
+            <button class="cta-btn cta-outline" onclick="queryAI('What are the top 5 Shariah concerns a Muslim entrepreneur should vet when choosing an e-commerce supplier or dropshipping partner? Include relevant fiqh principles.')">Fiqh Analysis ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /topics grid -->
+
+  <!-- AI INTELLIGENCE PANEL -->
+  <div class="ai-panel">
+    <div class="ai-panel-header">
+      <div class="ai-logo">C</div>
+      <div>
+        <div class="ai-title">Creed-to-Commerce™ AI Strategy Advisor</div>
+        <div class="ai-sub">Powered by Claude · Ask any content strategy, market research, or product development question</div>
+      </div>
+    </div>
+    <div class="ai-body">
+      <div class="prompt-grid">
+        <div class="prompt-chip" onclick="setPrompt('What are the 3 fastest paths to $10,000 in revenue for BMPA using these 5 content gaps?')">💡 Revenue roadmap for BMPA using these 5 gaps</div>
+        <div class="prompt-chip" onclick="setPrompt('Design a content funnel that moves a Muslim entrepreneur from free YouTube content to a $297 coaching program')">📊 Design a Muslim entrepreneur content funnel</div>
+        <div class="prompt-chip" onclick="setPrompt('What Global South markets should BMPA prioritize first and why? Include Malaysia, Nigeria, Indonesia, Pakistan analysis')">🌍 Global South market prioritization analysis</div>
+        <div class="prompt-chip" onclick="setPrompt('Write a 90-day launch plan for the Halal E-Commerce Launchpad product targeting TikTok and email marketing')">🚀 90-day product launch plan</div>
+      </div>
+      <div class="ai-input-row">
+        <input type="text" class="ai-input" id="aiQuery" placeholder="Ask about content strategy, market research, product development, Islamic finance..." onkeydown="if(event.key==='Enter')queryFromInput()">
+        <button class="ai-submit" id="aiBtn" onclick="queryFromInput()">Analyze ↗</button>
+      </div>
+      <div id="aiResponseWrap" style="display:none">
+        <div class="ai-response-header">
+          <span class="ai-response-label">AI Analysis</span>
+          <button class="clear-btn" onclick="clearResponse()">Clear ✕</button>
+        </div>
+        <div class="ai-response" id="aiResponse"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    <div class="footer-left">وَفِي ذٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ</div>
+    <div class="footer-right">Creed-to-Commerce™ · The Balanced Middle Path Academy, LLC · © 2025 Prof. Zaid Ansari, ABD</div>
+  </footer>
+
+</div><!-- /page-wrap -->
+
+<div class="toast-bar" id="toastBar">
+  <span id="toastMsg">Topic removed.</span>
+  <button class="toast-undo" onclick="undoRemove()">Undo</button>
+</div>
+
+<script>
+  /* ── STATE ── */
+  let removedCards = [];
+  let toastTimer = null;
+  let lastRemoved = null;
+
+  const SYSTEM_PROMPT = `You are a strategic advisor for The Balanced Middle Path Academy (BMPA), a Muslim entrepreneur education platform founded by Professor Zaid Ansari, ABD. The academy operates under the Creed-to-Commerce™ framework — integrating Ahlus Sunnah wal Jama'ah Islamic principles with practical digital business strategy. Your target markets are Global South Muslim entrepreneurs (Nigeria, Malaysia, Indonesia, Pakistan) and Western diaspora communities (US, UK, Canada, Australia). Respond with specific, actionable, and Islamically grounded insights. Reference Salafi scholars (Ibn Taymiyyah, Ibn al-Qayyim, Ibn Uthaymeen, Ibn Baz, al-Albani) where relevant. Be concise, direct, and commercially sharp. Format your response in clear sections if helpful. Always connect business strategy back to Islamic values and the Creed-to-Commerce methodology.`;
+
+  /* ── TOGGLE EXPAND ── */
+  function toggleCard(header) {
+    const card = header.closest('.topic-card');
+    card.classList.toggle('open');
+  }
+
+  /* ── FILTER ── */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.filter;
+      document.querySelectorAll('.topic-card').forEach(card => {
+        if (card.dataset.removed) return;
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('open');
+        }
+      });
+    });
+  });
+
+  /* ── REMOVE CARD ── */
+  function removeCard(btn) {
+    const card = btn.closest('.topic-card');
+    const title = card.querySelector('.card-title').textContent.split('—')[0].trim();
+    card.classList.add('removing');
+    setTimeout(() => {
+      card.style.display = 'none';
+      card.dataset.removed = '1';
+      card.classList.remove('removing', 'open', 'hidden');
+    }, 300);
+    lastRemoved = card;
+    removedCards.push(card);
+    updateRestoreBar();
+    showToast(`"${title.slice(0, 42)}…" removed.`);
+  }
+
+  /* ── UNDO LAST REMOVE ── */
+  function undoRemove() {
+    if (!lastRemoved) return;
+    restoreCard(lastRemoved);
+    removedCards = removedCards.filter(c => c !== lastRemoved);
+    lastRemoved = removedCards[removedCards.length - 1] || null;
+    updateRestoreBar();
+    hideToast();
+  }
+
+  /* ── RESTORE ALL ── */
+  function restoreAll() {
+    removedCards.forEach(card => restoreCard(card));
+    removedCards = [];
+    lastRemoved = null;
+    updateRestoreBar();
+    hideToast();
+  }
+
+  function restoreCard(card) {
+    delete card.dataset.removed;
+    card.style.display = '';
+    card.style.opacity = '0';
+    card.style.transform = 'translateX(-30px)';
+    requestAnimationFrame(() => {
+      card.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+      card.style.opacity = '';
+      card.style.transform = '';
+      setTimeout(() => { card.style.transition = ''; }, 400);
+    });
+    applyActiveFilter();
+  }
+
+  function applyActiveFilter() {
+    const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+    document.querySelectorAll('.topic-card').forEach(card => {
+      if (card.dataset.removed) return;
+      if (activeFilter === 'all' || card.dataset.category === activeFilter) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  function updateRestoreBar() {
+    const bar = document.getElementById('restoreBar');
+    const msg = document.getElementById('restoreMsg');
+    const count = removedCards.length;
+    if (count > 0) {
+      bar.classList.add('visible');
+      msg.textContent = count === 1 ? '1 topic has been removed.' : `${count} topics have been removed.`;
+    } else {
+      bar.classList.remove('visible');
+    }
+    const badge = document.querySelector('.header-badge .val');
+    if (badge) badge.textContent = (5 - count) + ' Topics';
+  }
+
+  /* ── TOAST ── */
+  function showToast(msg) {
+    clearTimeout(toastTimer);
+    document.getElementById('toastMsg').textContent = msg;
+    document.getElementById('toastBar').classList.add('show');
+    toastTimer = setTimeout(hideToast, 5000);
+  }
+  function hideToast() {
+    document.getElementById('toastBar').classList.remove('show');
+  }
+
+  /* ── REFRESH CARD ── */
+  async function refreshCard(btn) {
+    const card = btn.closest('.topic-card');
+    const title = card.querySelector('.card-title').textContent;
+    const category = card.dataset.category;
+    const refreshBtn = btn;
+    refreshBtn.classList.add('spinning');
+    card.classList.add('open', 'refreshing');
+
+    const prompt = `Give a fresh, updated strategic analysis for this Creed-to-Commerce™ content gap topic: "${title}" (Category: ${category}). Cover: 1) Updated market demand signals for 2025, 2) Any new competitor content in this space, 3) One fresh content angle or positioning twist that wasn't obvious before, 4) A revised recommended launch sequence for BMPA. Keep it sharp and actionable.`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          system: SYSTEM_PROMPT,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      const data = await res.json();
+      const text = (data.content?.map(b => b.text || '').join('')) || data.error?.message || 'No response received.';
+      const inner = card.querySelector('.card-body-inner');
+      let refreshBlock = inner.querySelector('.refresh-result');
+      if (!refreshBlock) {
+        refreshBlock = document.createElement('div');
+        refreshBlock.className = 'refresh-result';
+        refreshBlock.style.cssText = 'margin-top:16px; padding:14px 16px; background:rgba(201,148,58,0.06); border:0.5px solid rgba(201,148,58,0.35); border-radius:8px; font-size:13.5px; color:rgba(250,247,240,0.85); line-height:1.75;';
+        const lbl = document.createElement('div');
+        lbl.style.cssText = 'font-size:10px; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;';
+        lbl.textContent = '↻ Refreshed Analysis · ' + new Date().toLocaleTimeString();
+        refreshBlock.appendChild(lbl);
+        const content = document.createElement('div');
+        content.className = 'refresh-content';
+        refreshBlock.appendChild(content);
+        inner.appendChild(refreshBlock);
+      } else {
+        refreshBlock.querySelector('div').textContent = '↻ Refreshed Analysis · ' + new Date().toLocaleTimeString();
+      }
+      refreshBlock.querySelector('.refresh-content').innerHTML = text.replace(/\n\n/g, '<br><br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>');
+    } catch(e) {
+      console.error(e);
+    }
+    refreshBtn.classList.remove('spinning');
+    card.classList.remove('refreshing');
+  }
+
+  /* ── AI PANEL ── */
+  function setPrompt(text) {
+    document.getElementById('aiQuery').value = text;
+    document.getElementById('aiQuery').focus();
+  }
+
+  function queryAI(prompt) {
+    document.getElementById('aiQuery').value = prompt;
+    queryFromInput();
+  }
+
+  function clearResponse() {
+    const wrap = document.getElementById('aiResponseWrap');
+    const responseEl = document.getElementById('aiResponse');
+    wrap.style.opacity = '0';
+    wrap.style.transition = 'opacity 0.25s';
+    setTimeout(() => {
+      wrap.style.display = 'none';
+      wrap.style.opacity = '';
+      wrap.style.transition = '';
+      responseEl.innerHTML = '';
+      responseEl.className = 'ai-response';
+    }, 250);
+    document.getElementById('aiQuery').value = '';
+  }
+
+  async function queryFromInput() {
+    const input = document.getElementById('aiQuery');
+    const btn = document.getElementById('aiBtn');
+    const responseEl = document.getElementById('aiResponse');
+    const wrap = document.getElementById('aiResponseWrap');
+    const query = input.value.trim();
+    if (!query) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Analyzing...';
+    wrap.style.display = 'block';
+    responseEl.className = 'ai-response visible loading';
+    responseEl.textContent = 'Consulting the Creed-to-Commerce™ intelligence engine...';
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          system: SYSTEM_PROMPT,
+          messages: [{ role: 'user', content: query }]
+        })
+      });
+      const data = await res.json();
+      const text = (data.content?.map(b => b.text || '').join('')) || data.error?.message || 'No response received.';
+      responseEl.className = 'ai-response visible';
+      responseEl.innerHTML = text.replace(/\n\n/g, '<br><br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>');
+    } catch(e) {
+      responseEl.className = 'ai-response visible';
+      responseEl.textContent = 'Error connecting to AI. Please check your connection and try again.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Analyze ↗';
+  }
+
+  /* ══════════════════════════════════════════
+     USER MANUAL
+  ══════════════════════════════════════════ */
+  function toggleManual() {
+    const panel   = document.getElementById('manualPanel');
+    const overlay = document.getElementById('manualOverlay');
+    const fab     = document.getElementById('helpFab');
+    const isOpen  = panel.classList.contains('open');
+    if (isOpen) {
+      closeManual();
+    } else {
+      panel.classList.add('open');
+      overlay.classList.add('open');
+      fab.classList.add('open');
+      fab.textContent = '✕';
+    }
+  }
+
+  function closeManual() {
+    const panel   = document.getElementById('manualPanel');
+    const overlay = document.getElementById('manualOverlay');
+    const fab     = document.getElementById('helpFab');
+    panel.classList.remove('open');
+    overlay.classList.remove('open');
+    fab.classList.remove('open');
+    fab.textContent = '?';
+  }
+
+  function switchManualTab(el) {
+    document.querySelectorAll('.manual-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.manual-section').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    const target = document.getElementById('mtab-' + el.dataset.mtab);
+    if (target) target.classList.add('active');
+  }
+
+  /* ══════════════════════════════════════════
+     RIGHT-CLICK CONTEXT MENU
+  ══════════════════════════════════════════ */
+  let ctxMenu = null;
+  let currentTab = 'full';
+
+  function getCtxMenu() {
+    if (!ctxMenu) ctxMenu = document.getElementById('ctxMenu');
+    return ctxMenu;
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    ctxMenu = document.getElementById('ctxMenu');
+
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+      const menu = getCtxMenu();
+      if (!menu) return;
+      const x = e.clientX, y = e.clientY;
+      menu.classList.add('visible');
+      const menuW = 240, menuH = 300;
+      const safeX = (x + menuW > window.innerWidth)  ? x - menuW : x;
+      const safeY = (y + menuH > window.innerHeight) ? y - menuH : y;
+      menu.style.left = safeX + 'px';
+      menu.style.top  = safeY + 'px';
+    });
+
+    document.addEventListener('click', function(e) {
+      const menu = getCtxMenu();
+      if (menu && !menu.contains(e.target)) menu.classList.remove('visible');
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const menu = getCtxMenu();
+        if (menu) menu.classList.remove('visible');
+        closeCodeViewer();
+        closeManual();
+      }
+    });
+  });
+
+  /* ── GET SOURCE ── */
+  function getFullSource() {
+    return document.documentElement.outerHTML;
+  }
+
+  function getGithubVersion() {
+    const src = getFullSource();
+    const header = `<!--\n  Creed-to-Commerce™ Market Intelligence Hub\n  The Balanced Middle Path Academy, LLC (BMPA)\n  Author: Prof. Zaid Ansari, ABD\n  Framework: Creed-to-Commerce™\n\n  DEPLOYMENT (GitHub Pages):\n  1. Place this file as /index.html in your repo root\n  2. Go to Settings > Pages > Deploy from branch: main / (root)\n  3. Your app will be live at https://<username>.github.io/<repo>\n\n  Or use with Vercel — see Vercel Deploy tab.\n\n  © ${new Date().getFullYear()} BMPA · All rights reserved.\n-->\n`;
+    return header + src;
+  }
+
+  function getVercelVersion() {
+    const src = getFullSource();
+    const note = `<!--\n  Creed-to-Commerce™ Market Intelligence Hub\n  The Balanced Middle Path Academy, LLC (BMPA)\n  Author: Prof. Zaid Ansari, ABD\n\n  VERCEL DEPLOYMENT INSTRUCTIONS:\n  ─────────────────────────────────────────────\n  Option A — Drag & Drop (fastest):\n    1. Go to vercel.com/new\n    2. Drag this folder into the import area\n    3. Framework Preset: Other\n    4. Output Directory: . (dot — current folder)\n    5. Click Deploy\n\n  Option B — Git Integration:\n    1. Push this file as /public/index.html\n       (or root index.html) to your GitHub repo\n    2. Import repo at vercel.com/new\n    3. Vercel auto-detects static HTML — no config needed\n    4. Add environment variables if needed (none required here)\n\n  Option C — Vercel CLI:\n    $ npm i -g vercel\n    $ vercel --name creed-to-commerce\n\n  © ${new Date().getFullYear()} BMPA · All rights reserved.\n-->\n`;
+    return note + src;
+  }
+
+  /* ── COPY ACTIONS ── */
+  async function copyCode(mode) {
+    const menu = getCtxMenu();
+    if (menu) menu.classList.remove('visible');
+    let text = '';
+    let msg = '';
+    if (mode === 'plain')  { text = getFullSource();     msg = '✓ Full HTML copied to clipboard'; }
+    if (mode === 'github') { text = getGithubVersion();  msg = '✓ GitHub-ready HTML copied'; }
+    if (mode === 'vercel') { text = getVercelVersion();  msg = '✓ Vercel-ready HTML copied'; }
+    try {
+      await navigator.clipboard.writeText(text);
+      showCopyFlash(msg);
+    } catch(e) {
+      fallbackCopy(text);
+      showCopyFlash(msg);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+
+  function showCopyFlash(msg) {
+    const el = document.getElementById('copyFlash');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  /* ── DOWNLOAD ── */
+  function downloadFile() {
+    const menu = getCtxMenu();
+    if (menu) menu.classList.remove('visible');
+    const blob = new Blob([getFullSource()], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'creed_to_commerce_intelligence.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showCopyFlash('✓ File downloaded');
+  }
+
+  /* ── CODE VIEWER ── */
+  function openCodeViewer(startTab) {
+    const menu = getCtxMenu();
+    if (menu) menu.classList.remove('visible');
+    currentTab = startTab || 'full';
+    document.getElementById('codeModalBg').classList.add('open');
+    renderTab(currentTab);
+    document.querySelectorAll('.code-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.tab === currentTab);
+    });
+  }
+
+  function closeCodeViewer() {
+    document.getElementById('codeModalBg').classList.remove('open');
+  }
+
+  function closeModalOnBg(e) {
+    if (e.target === document.getElementById('codeModalBg')) closeCodeViewer();
+  }
+
+  function switchTab(el) {
+    document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    currentTab = el.dataset.tab;
+    renderTab(currentTab);
+  }
+
+  function renderTab(tab) {
+    const display = document.getElementById('codeDisplay');
+    const stats   = document.getElementById('cmStats');
+    const note    = document.getElementById('cmDeployNote');
+    let src = '';
+
+    if (tab === 'full')   src = getFullSource();
+    if (tab === 'github') src = getGithubVersion();
+    if (tab === 'vercel') src = getVercelVersion();
+
+    const lines = src.split('\n').length;
+    const kb = (new Blob([src]).size / 1024).toFixed(1);
+    stats.textContent = `${lines.toLocaleString()} lines · ${kb} KB`;
+
+    if (tab === 'github') note.innerHTML = `Deploy to <strong>GitHub Pages</strong>: Settings › Pages › Deploy from branch: main`;
+    else if (tab === 'vercel') note.innerHTML = `Deploy to <strong>Vercel</strong>: vercel.com/new › drag folder › Framework: Other`;
+    else note.innerHTML = `Right-click anywhere for quick copy &amp; deploy options`;
+
+    display.textContent = src;
+    display.scrollTop = 0;
+  }
+
+  async function copyFromModal() {
+    const btn = document.getElementById('modalCopyBtn');
+    let src = '';
+    if (currentTab === 'full')   src = getFullSource();
+    if (currentTab === 'github') src = getGithubVersion();
+    if (currentTab === 'vercel') src = getVercelVersion();
+    try { await navigator.clipboard.writeText(src); }
+    catch(e) { fallbackCopy(src); }
+    btn.textContent = '✓ Copied!';
+    btn.style.background = '#1A6B3A';
+    btn.style.borderColor = '#1A6B3A';
+    setTimeout(() => {
+      btn.textContent = 'Copy ⎘';
+      btn.style.background = '';
+      btn.style.borderColor = '';
+    }, 2000);
+  }
+</script>
+<!-- HELP FAB -->
+<button class="help-fab" id="helpFab" onclick="toggleManual()" title="Open User Manual">?</button>
+
+<!-- MANUAL OVERLAY -->
+<div class="manual-overlay" id="manualOverlay" onclick="closeManual()"></div>
+
+<!-- MANUAL PANEL -->
+<div class="manual-panel" id="manualPanel">
+  <div class="manual-header">
+    <div class="manual-header-top">
+      <div>
+        <div class="manual-bismillah">بِسْمِ اللهِ</div>
+        <div class="manual-title">User Manual</div>
+        <div class="manual-subtitle">Creed-to-Commerce™ Intelligence Hub · v3.0</div>
+      </div>
+      <button class="manual-close" onclick="closeManual()">✕</button>
+    </div>
+    <div class="manual-tabs">
+      <div class="manual-tab active" data-mtab="overview" onclick="switchManualTab(this)">Overview</div>
+      <div class="manual-tab" data-mtab="topics" onclick="switchManualTab(this)">Topics</div>
+      <div class="manual-tab" data-mtab="ai" onclick="switchManualTab(this)">AI Advisor</div>
+      <div class="manual-tab" data-mtab="dev" onclick="switchManualTab(this)">Developer</div>
+      <div class="manual-tab" data-mtab="shortcuts" onclick="switchManualTab(this)">Shortcuts</div>
+    </div>
+  </div>
+
+  <div class="manual-body">
+
+    <!-- ── OVERVIEW ── -->
+    <div class="manual-section active" id="mtab-overview">
+      <div class="ms-heading">Welcome to the Intelligence Hub</div>
+      <div class="ms-intro">This app identifies five high-demand, low-supply content opportunities for The Balanced Middle Path Academy — each grounded in the Creed-to-Commerce™ framework. Use it to research markets, plan products, and deploy content strategy with AI assistance.</div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon gold">◈</div>
+          <div class="mf-title">What this app does</div>
+        </div>
+        <div class="mf-body">Displays <strong>5 curated market intelligence cards</strong>, each covering a specific Islamic business content gap. Every card includes a pain point analysis, search intent, ideal format, product title suggestion, Shariah alignment notes, and a hadith reference. An embedded <strong>AI Strategy Advisor</strong> (powered by Claude) lets you generate outlines, sales copy, keyword research, and launch plans on demand.</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon blue">⌖</div>
+          <div class="mf-title">Who it's for</div>
+        </div>
+        <div class="mf-body">Built exclusively for <strong>Prof. Zaid Ansari, ABD</strong> and the BMPA team. Target markets: Muslim entrepreneurs in Nigeria, Malaysia, Indonesia, Pakistan, and Western diaspora communities (US, UK, Canada, Australia).</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon green">↻</div>
+          <div class="mf-title">Quick start</div>
+        </div>
+        <div class="mf-body">
+          <ol style="padding-left:16px; line-height:2;">
+            <li>Click any <strong>topic card</strong> to expand its full analysis</li>
+            <li>Use the <strong>filter buttons</strong> to narrow by category</li>
+            <li>Click <strong>AI action buttons</strong> inside each card for instant strategy outputs</li>
+            <li>Use the <strong>AI Advisor panel</strong> at the bottom for free-form queries</li>
+            <li><strong>Right-click</strong> anywhere to access developer/deployment options</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOPICS ── -->
+    <div class="manual-section" id="mtab-topics">
+      <div class="ms-heading">Working with Topic Cards</div>
+      <div class="ms-intro">Each of the five topic cards is an interactive intelligence brief. Here's how to get the most out of them.</div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon gold">▾</div>
+          <div class="mf-title">Expand a card</div>
+          <span class="mf-badge">Click header</span>
+        </div>
+        <div class="mf-body">Click anywhere on the card header (the title row) to expand or collapse it. The card reveals six detail sections: <strong>Pain Point</strong>, <strong>Search Intent</strong>, <strong>Ideal Format</strong>, <strong>Product Title</strong>, <strong>Creed-to-Commerce™ Alignment</strong>, and a <strong>Hadith reference</strong>.</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon blue">⌘</div>
+          <div class="mf-title">Filter by category</div>
+          <span class="mf-badge">Filter bar</span>
+        </div>
+        <div class="mf-body">Use the pill buttons above the cards — <code>All Topics</code>, <code>Islamic Finance</code>, <code>Digital Business</code>, <code>Coaching</code>, <code>E-Commerce</code>, <code>Halal Investing</code> — to show only the relevant category. The active filter is highlighted in gold.</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon gold">↻</div>
+          <div class="mf-title">Refresh a card's AI analysis</div>
+          <span class="mf-badge">↻ button</span>
+        </div>
+        <div class="mf-body">Each card header has a <strong>↻ refresh button</strong> (top-right of the card). Clicking it calls the AI to generate a fresh 2025 market analysis for that specific topic — covering updated demand signals, new competitors, a fresh positioning angle, and a revised BMPA launch sequence. The result appears inside the card as a timestamped block.</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon red">✕</div>
+          <div class="mf-title">Remove a card</div>
+          <span class="mf-badge">✕ button</span>
+        </div>
+        <div class="mf-body">The <strong>✕ button</strong> on each card removes it from view with a slide animation. A toast notification appears at the bottom with an <strong>Undo</strong> button (5-second window). If multiple cards are removed, a <strong>Restore All Topics</strong> bar appears above the grid. The header badge updates to reflect the active count.</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon green">↗</div>
+          <div class="mf-title">AI action buttons inside cards</div>
+          <span class="mf-badge">Per-card CTAs</span>
+        </div>
+        <div class="mf-body">Each expanded card has two gold <strong>action buttons</strong> at the bottom (e.g. "Generate eBook Outline ↗", "Research Keywords ↗"). Clicking one pre-loads a precise, topic-specific prompt into the AI Advisor and runs it immediately. Results appear in the AI panel below.</div>
+      </div>
+
+      <div class="ms-callout">
+        <div class="ms-callout-label">Pro Tip</div>
+        Expand a card, click ↻ Refresh, then use the CTA buttons — you'll have a full AI-generated product strategy in under 60 seconds.
+      </div>
+    </div>
+
+    <!-- ── AI ADVISOR ── -->
+    <div class="manual-section" id="mtab-ai">
+      <div class="ms-heading">AI Strategy Advisor</div>
+      <div class="ms-intro">The panel at the bottom of the page is a full-context AI assistant pre-configured with the Creed-to-Commerce™ system prompt, your target markets, and BMPA brand parameters.</div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon gold">💡</div>
+          <div class="mf-title">Prompt chips</div>
+          <span class="mf-badge">Quick start</span>
+        </div>
+        <div class="mf-body">Four pre-built prompt chips appear above the input field. Click any chip to load it into the query box — then hit <strong>Analyze ↗</strong> or press <code>Enter</code>. Chips cover: revenue roadmap, content funnel design, Global South market analysis, and 90-day launch planning.</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon blue">✎</div>
+          <div class="mf-title">Custom queries</div>
+          <span class="mf-badge">Free-form</span>
+        </div>
+        <div class="mf-body">Type any question into the input field and press <code>Enter</code> or click <strong>Analyze ↗</strong>. The AI has full context of the Creed-to-Commerce™ framework, BMPA's markets, and Ahlus Sunnah scholarly methodology. Ask for: eBook outlines, sales copy, SEO keywords, email sequences, course curricula, pricing strategy, or fiqh analysis.</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon red">✕</div>
+          <div class="mf-title">Clear response</div>
+          <span class="mf-badge">Clear button</span>
+        </div>
+        <div class="mf-body">After a response loads, a <strong>Clear ✕</strong> button appears in the response header. Clicking it fades out and removes the current response and resets the input field — ready for your next query.</div>
+      </div>
+
+      <div class="ms-callout">
+        <div class="ms-callout-label">Best Practices</div>
+        Be specific with your queries. Instead of "write something about halal finance," try: <em>"Write a 5-bullet Instagram caption announcing the Halal Cash Flow eBook, targeting Nigerian Muslim entrepreneurs aged 25–40, tone: confident and scholarly."</em>
+      </div>
+    </div>
+
+    <!-- ── DEVELOPER ── -->
+    <div class="manual-section" id="mtab-dev">
+      <div class="ms-heading">Developer &amp; Deployment Tools</div>
+      <div class="ms-intro">This app is a self-contained single-file HTML app ready for GitHub Pages or Vercel. All developer tools are accessible via the right-click context menu.</div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon gold">◈</div>
+          <div class="mf-title">Open the context menu</div>
+          <span class="mf-badge">Right-click</span>
+        </div>
+        <div class="mf-body"><strong>Right-click anywhere</strong> on the page to open the BMPA developer context menu. It replaces the browser's native right-click menu. Press <code>Escape</code> or click elsewhere to close it.</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon blue">⎘</div>
+          <div class="mf-title">Copy Full HTML</div>
+          <span class="mf-badge">Clipboard</span>
+        </div>
+        <div class="mf-body">Copies the complete raw HTML source to your clipboard. Paste directly into any editor (VS Code, Cursor, etc.) or use it to create a new file. A green confirmation flash confirms the copy.</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon white">⌥</div>
+          <div class="mf-title">Copy for GitHub</div>
+          <span class="mf-badge">GitHub Pages</span>
+        </div>
+        <div class="mf-body">Prepends a deployment comment block with GitHub Pages instructions, then copies. <strong>To deploy:</strong> save as <code>index.html</code> in your repo root → Settings › Pages › Deploy from branch: main → your app is live at <code>https://&lt;username&gt;.github.io/&lt;repo&gt;</code>.</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon white">▲</div>
+          <div class="mf-title">Copy for Vercel</div>
+          <span class="mf-badge">Vercel Deploy</span>
+        </div>
+        <div class="mf-body">Prepends full Vercel deployment instructions (3 options: drag-and-drop, Git integration, CLI). <strong>Fastest path:</strong> drag the saved <code>.html</code> file to <code>vercel.com/new</code> → Framework: Other → Output Directory: <code>.</code> → Deploy. Live in ~30 seconds.</div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-card-header">
+          <div class="mf-icon green">↓</div>
+          <div class="mf-title">View Source &amp; Download</div>
+          <span class="mf-badge">Code viewer</span>
+        </div>
+        <div class="mf-body">"View Source Code" opens a full-screen code viewer with three tabs: <strong>Full Source</strong>, <strong>GitHub README</strong>, and <strong>Vercel Deploy</strong>. Each tab has its own Copy and Download button. "Download .html File" saves the file directly to your Downloads folder.</div>
+      </div>
+
+      <div class="ms-callout">
+        <div class="ms-callout-label">Vercel CLI (fastest for repeat deploys)</div>
+        <code style="font-size:12px; color:var(--gold-light);">$ npm i -g vercel</code><br>
+        <code style="font-size:12px; color:var(--gold-light);">$ vercel --name creed-to-commerce</code><br><br>
+        Run from the folder containing your <code>index.html</code>. Vercel auto-detects static HTML.
+      </div>
+    </div>
+
+    <!-- ── SHORTCUTS ── -->
+    <div class="manual-section" id="mtab-shortcuts">
+      <div class="ms-heading">Keyboard &amp; Mouse Shortcuts</div>
+      <div class="ms-intro">Everything you can do with a click, key, or right-click.</div>
+
+      <div style="margin-bottom:20px;">
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Open/close this manual</span>
+          <div class="shortcut-key"><span class="kbd">? button</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Close manual or code viewer</span>
+          <div class="shortcut-key"><span class="kbd">Esc</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Submit AI query</span>
+          <div class="shortcut-key"><span class="kbd">Enter</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Open developer menu</span>
+          <div class="shortcut-key"><span class="kbd">Right-click</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Close developer menu</span>
+          <div class="shortcut-key"><span class="kbd">Esc</span> <span class="kbd">or click away</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Expand / collapse topic card</span>
+          <div class="shortcut-key"><span class="kbd">Click header</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Refresh card AI analysis</span>
+          <div class="shortcut-key"><span class="kbd">↻ button</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Remove a topic card</span>
+          <div class="shortcut-key"><span class="kbd">✕ button</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Undo last card removal</span>
+          <div class="shortcut-key"><span class="kbd">Undo toast (5s)</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Restore all removed cards</span>
+          <div class="shortcut-key"><span class="kbd">Restore All bar</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Filter topics by category</span>
+          <div class="shortcut-key"><span class="kbd">Filter pills</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Load a pre-built AI prompt</span>
+          <div class="shortcut-key"><span class="kbd">Prompt chips</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Clear AI response</span>
+          <div class="shortcut-key"><span class="kbd">Clear ✕</span></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Download app as .html file</span>
+          <div class="shortcut-key"><span class="kbd">Right-click › Download</span></div>
+        </div>
+      </div>
+
+      <div class="ms-callout">
+        <div class="ms-callout-label">About this app</div>
+        Built under the Creed-to-Commerce™ methodology by Prof. Zaid Ansari, ABD. Single-file HTML — no frameworks, no dependencies, no build step. Claude API key is injected at runtime by the claude.ai sandbox. For standalone deployment, see the Developer tab.
+      </div>
+    </div>
+
+  </div><!-- /manual-body -->
+
+  <div class="manual-footer">
+    <div class="manual-footer-brand">بَارَكَ اللهُ فِيكُم</div>
+    <div class="manual-version">BMPA · Creed-to-Commerce™ · v3.0</div>
+  </div>
+</div><!-- /manual-panel -->
+
+<!-- CUSTOM CONTEXT MENU -->
+<div class="ctx-menu" id="ctxMenu" style="left: 756px; top: 328px;">
+  <div class="ctx-header">
+    <div class="ctx-header-label">Creed-to-Commerce™</div>
+    <div class="ctx-header-title">Developer Options</div>
+  </div>
+  <button class="ctx-item" onclick="openCodeViewer('view')">
+    <div class="ctx-icon view">◈</div>
+    <div class="ctx-item-inner">
+      <span>View Source Code</span>
+      <span class="ctx-desc">Browse the full HTML in a code viewer</span>
+    </div>
+  </button>
+  <button class="ctx-item" onclick="copyCode('plain')">
+    <div class="ctx-icon copy" id="ctxIconCopy">⎘</div>
+    <div class="ctx-item-inner">
+      <span>Copy Full HTML</span>
+      <span class="ctx-desc">Raw HTML to clipboard</span>
+    </div>
+  </button>
+  <div class="ctx-divider"></div>
+  <button class="ctx-item" onclick="copyCode('github')">
+    <div class="ctx-icon github">⌥</div>
+    <div class="ctx-item-inner">
+      <span>Copy for GitHub</span>
+      <span class="ctx-desc">Ready to commit as index.html</span>
+    </div>
+  </button>
+  <button class="ctx-item" onclick="copyCode('vercel')">
+    <div class="ctx-icon vercel">▲</div>
+    <div class="ctx-item-inner">
+      <span>Copy for Vercel</span>
+      <span class="ctx-desc">Includes /public/index.html path note</span>
+    </div>
+  </button>
+  <div class="ctx-divider"></div>
+  <button class="ctx-item" onclick="downloadFile()">
+    <div class="ctx-icon dl">↓</div>
+    <div class="ctx-item-inner">
+      <span>Download .html File</span>
+      <span class="ctx-desc">Save locally for deployment</span>
+    </div>
+  </button>
+</div>
+
+<!-- CODE VIEWER MODAL -->
+<div class="code-modal-bg" id="codeModalBg" onclick="closeModalOnBg(event)">
+  <div class="code-modal">
+    <div class="code-modal-header">
+      <div class="code-modal-dots">
+        <span class="dot-red"></span>
+        <span class="dot-amber"></span>
+        <span class="dot-green"></span>
+      </div>
+      <div class="code-modal-filename">creed_to_commerce_intelligence<span>.html</span></div>
+      <div class="code-modal-actions">
+        <button class="cm-btn cm-btn-copy" id="modalCopyBtn" onclick="copyFromModal()">Copy ⎘</button>
+        <button class="cm-btn cm-btn-dl" onclick="downloadFile()">Download ↓</button>
+        <button class="cm-btn cm-btn-close" onclick="closeCodeViewer()">✕ Close</button>
+      </div>
+    </div>
+    <div class="code-modal-tabs">
+      <div class="code-tab active" data-tab="full" onclick="switchTab(this)">Full Source</div>
+      <div class="code-tab" data-tab="github" onclick="switchTab(this)">GitHub README</div>
+      <div class="code-tab" data-tab="vercel" onclick="switchTab(this)">Vercel Deploy</div>
+    </div>
+    <div class="code-modal-body">
+      <pre class="code-display" id="codeDisplay"></pre>
+    </div>
+    <div class="code-modal-footer">
+      <div class="cm-stats" id="cmStats"></div>
+      <div class="cm-deploy-note" id="cmDeployNote"></div>
+    </div>
+  </div>
+</div>
+
+<!-- COPY FLASH -->
+<div class="copy-flash" id="copyFlash">✓ Copied to clipboard</div>
+
+
+
+</body></html>
